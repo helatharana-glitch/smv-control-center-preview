@@ -1,16 +1,21 @@
-SMV Control Center — Source Preview
+SMV Control Center — Public UI Preview
 
-This repository contains the React/Vite source copied from the verified feature branch of the main project. It is a separate preview repository and does not deploy to Firebase Hosting or modify production Firestore data.
+This repository is a separate preview copy. It is not the production application repository.
+The GitHub Pages preview is intended only for reviewing the public UI shell.
 
-Run: npm install && npm run dev
-Build check: npm run build
+Important:
+- No Firebase environment variables or credentials are stored in this repository.
+- With no Firebase configuration, the site intentionally shows the Firebase setup screen.
+- Google Sign-in and Firestore operations are not available in this unauthenticated static preview.
+- Never add service-account keys, private credentials, or production secrets here.
+- The public source repository and its Pages site may be viewed by anyone.
 
-Firebase configuration is read from Vite environment variables:
-VITE_FIREBASE_API_KEY
-VITE_FIREBASE_AUTH_DOMAIN
-VITE_FIREBASE_PROJECT_ID
-VITE_FIREBASE_APP_ID
+Local development:
+  npm install
+  npm run dev
 
-Use private StackBlitz environment variables for a live authenticated preview. Never commit .env files, service-account keys, or private credentials. Without these values the app intentionally shows the Firebase setup screen.
+Build:
+  npm run build
 
-Source baseline: feature/smv-category-folder-management
+Preview baseline:
+  feature/smv-category-folder-management
