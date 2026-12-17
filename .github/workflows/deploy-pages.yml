@@ -50,7 +50,18 @@ jobs:
             echo "::error::Missing GitHub repository secrets: ${missing[*]}"
             exit 1
           fi
-          echo "All four Firebase build settings are present."
+
+          invalid=()
+          [[ "$VITE_FIREBASE_API_KEY" =~ ^AIza[A-Za-z0-9_-]{30,}$ ]] || invalid+=("VITE_FIREBASE_API_KEY")
+          [[ "$VITE_FIREBASE_AUTH_DOMAIN" == "sermon-vision-mapping.firebaseapp.com" ]] || invalid+=("VITE_FIREBASE_AUTH_DOMAIN")
+          [[ "$VITE_FIREBASE_PROJECT_ID" == "sermon-vision-mapping" ]] || invalid+=("VITE_FIREBASE_PROJECT_ID")
+          [[ "$VITE_FIREBASE_APP_ID" =~ ^[0-9]+:[0-9]+:web:[a-fA-F0-9]+$ ]] || invalid+=("VITE_FIREBASE_APP_ID")
+
+          if [ "${#invalid[@]}" -gt 0 ]; then
+            echo "::error::Firebase secret values have an unexpected format: ${invalid[*]}. Paste only the exact value for each Firebase Web App config field; do not include field names, quotes, commas, or other config text."
+            exit 1
+          fi
+          echo "All four Firebase settings are present and have valid formats."
 
       - name: Build preview
         env:
